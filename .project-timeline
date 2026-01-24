@@ -1,0 +1,62 @@
+[develop] Guard against duplicate order ids
+[develop] Debounce follower wallet updates
+[develop] Normalize decimal precision on prices
+[develop] Checkpoint: stabilize CI smoke test
+[develop] Refine spread calculation for crossed books
+[develop] Reduce noisy reconnect spam
+[develop] Add integration test for order placement
+[develop] Align fee model with exchange tiers
+[develop] Add integration test for order placement
+[develop] Slice large order batches for latency
+[develop] Debounce follower wallet updates
+[feature/risk-and-circuit-breakers] Tighten REST client retry policy
+[feature/risk-and-circuit-breakers] Reduce noisy reconnect spam
+[feature/risk-and-circuit-breakers] Harden validation on signed payloads
+[feature/risk-and-circuit-breakers] Wire env-based config for API keys
+[feature/risk-and-circuit-breakers] Refine spread calculation for crossed books
+[feature/risk-and-circuit-breakers] Document deployment variables
+[feature/risk-and-circuit-breakers] Guard against duplicate order ids
+[feature/risk-and-circuit-breakers] Add circuit-breaker hook for halt signal
+[feature/risk-and-circuit-breakers] Harden validation on signed payloads
+[feature/risk-and-circuit-breakers] Reduce noisy reconnect spam
+[feature/risk-and-circuit-breakers] Guard against duplicate order ids
+[feature/risk-and-circuit-breakers] Wire env-based config for API keys
+[feature/risk-and-circuit-breakers] Fix edge case when liquidity drops mid-flight
+[feature/risk-and-circuit-breakers] Scaffold copy-trade listener module
+[feature/risk-and-circuit-breakers] Slice large order batches for latency
+[feature/risk-and-circuit-breakers] Wire env-based config for API keys
+[feature/risk-and-circuit-breakers] Fix edge case when liquidity drops mid-flight
+[feature/risk-and-circuit-breakers] Wire env-based config for API keys
+[feature/risk-and-circuit-breakers] Refine spread calculation for crossed books
+[feature/copytrade-hooks] Add integration test for order placement
+[feature/copytrade-hooks] Document deployment variables
+[feature/copytrade-hooks] Harden validation on signed payloads
+[feature/copytrade-hooks] Reduce noisy reconnect spam
+[feature/copytrade-hooks] Harden validation on signed payloads
+[feature/copytrade-hooks] Refine spread calculation for crossed books
+[feature/copytrade-hooks] Slice large order batches for latency
+[feature/copytrade-hooks] Debounce follower wallet updates
+[feature/copytrade-hooks] Slice large order batches for latency
+[feature/copytrade-hooks] Align fee model with exchange tiers
+[feature/copytrade-hooks] Guard against duplicate order ids
+[feature/copytrade-hooks] Handle rate-limit backoff on market fetch
+[feature/copytrade-hooks] Add integration test for order placement
+[feature/copytrade-hooks] Checkpoint: stabilize CI smoke test
+[feature/copytrade-hooks] Slice large order batches for latency
+[feature/copytrade-hooks] Improve logging around quote failures
+[feature/copytrade-hooks] Slice large order batches for latency
+[feature/copytrade-hooks] Document deployment variables
+[feature/copytrade-hooks] Document deployment variables
+[develop] Guard against duplicate order ids
+[develop] Handle rate-limit backoff on market fetch
+[develop] Slice large order batches for latency
+[feature/risk-and-circuit-breakers] Guard against duplicate order ids
+[feature/risk-and-circuit-breakers] Handle rate-limit backoff on market fetch
+[feature/risk-and-circuit-breakers] Tighten REST client retry policy
+[feature/risk-and-circuit-breakers] Tighten REST client retry policy
+[feature/risk-and-circuit-breakers] Harden validation on signed payloads
+[feature/copytrade-hooks] Scaffold copy-trade listener module
+[feature/copytrade-hooks] Handle rate-limit backoff on market fetch
+[feature/copytrade-hooks] Track exposure per outcome key
+[feature/copytrade-hooks] Harden validation on signed payloads
+[feature/copytrade-hooks] Add integration test for order placement
