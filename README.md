@@ -1,95 +1,68 @@
 # Kalshi AI Trading Bot
 
-> Multi-agent AI ensemble for [Kalshi](https://kalshi.com/) prediction markets. Five specialized LLM agents debate every market, reach consensus with Kelly-sized positions, and execute in paper or live mode — with full SQLite audit trail.
+Multi-agent LLM pipeline for [Kalshi](https://kalshi.com/) prediction markets. Ingests market data, runs parallel agent analysis and debate, applies weighted consensus with Kelly sizing, and executes in paper or live mode. All decisions persist to SQLite (`trading.db`).
 
 [![Node.js](https://img.shields.io/badge/Node.js-≥22.5-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Kalshi](https://img.shields.io/badge/Exchange-Kalshi-0052FF)](https://kalshi.com/)
 [![OpenRouter](https://img.shields.io/badge/LLM-OpenRouter-8B5CF6)](https://openrouter.ai/)
 
----
+## Overview
 
-## What Makes This Different?
+Pipeline stages:
 
-Most "AI trading bots" are a single prompt and a prayer. This one runs a **structured pipeline**:
-
-1. **Ingest** — Kalshi markets, news, and context
-2. **Debate** — five agents analyze in parallel, then synthesize
+1. **Ingest** — Kalshi markets, news, context
+2. **Analyze** — five agents in parallel, then debate round
 3. **Consensus** — weighted ensemble with disagreement penalty
-4. **Size** — Kelly criterion with hard risk limits
-5. **Execute** — paper or live via Kalshi REST + WebSocket
-6. **Track & evaluate** — SQLite audit, dashboard, agent scorecards
+4. **Size** — Kelly criterion under hard risk limits
+5. **Execute** — paper or live (Kalshi REST + WebSocket)
+6. **Track / evaluate** — SQLite audit, CLI dashboard, agent scorecards
 
-You're not betting on one model's hunch — you're betting on a **committee** that must agree.
+With `ensemble.enabled=false`, falls back to `primaryModel` + `fallbackModel` via `ModelRouter`.
 
----
-
-## The Agent Ensemble
+## Agent ensemble
 
 | Agent | Weight | Role |
 |-------|--------|------|
-| Forecaster | 30% | Base probability estimate |
-| News Analyst | 20% | Event and headline impact |
+| Forecaster | 30% | Base probability |
+| News Analyst | 20% | Headline / event impact |
 | Bull Researcher | 20% | Upside case |
 | Bear Researcher | 15% | Downside case |
-| Risk Manager | 15% | Position sizing veto |
+| Risk Manager | 15% | Sizing veto |
 
-**Consensus rules:** minimum 3 models, disagreement penalty applied, min confidence 0.45.
+Consensus defaults: minimum 3 models, disagreement penalty, `min confidence 0.45`.
 
-If the ensemble is disabled, falls back to `primaryModel` + `fallbackModel` via `ModelRouter`.
+## Requirements
 
----
-
-## Features
-
-- **Paper trading** — full pipeline without risking capital
-- **Live trading** — gated by `LIVE_TRADING_ENABLED`
-- **Daily AI cost cap** — `DAILY_AI_COST_LIMIT` prevents runaway LLM bills
-- **Model health routing** — unhealthy models auto-demoted
-- **Multiple strategies** — Safe Compounder, Market Making, Quick-Flip, category scorer
-- **SQLite audit** — every decision logged to `trading.db`
-- **CLI dashboard** — status, scores, history at a glance
-
----
-
-## Quick Start
-
-### Prerequisites
-
-- **Node.js 22.5+** (native SQLite support)
+- Node.js 22.5+ (native SQLite)
 - [Kalshi API credentials](https://kalshi.com/)
 - [OpenRouter API key](https://openrouter.ai/)
 
-### Install
+## Install
 
 ```bash
-git clone https://github.com/openfi-dao/kalshi-trading-bot.git
+git clone https://github.com/apex-dao/kalshi-trading-bot.git
 cd kalshi-trading-bot
 npm install
 cp env.template .env
 ```
 
-### Configure `.env`
-
 ```env
 KALSHI_API_KEY=your_key
 KALSHI_PRIVATE_KEY_PATH=./kalshi.pem
 OPENROUTER_API_KEY=sk-or-...
-
-# Safety defaults
 LIVE_TRADING_ENABLED=false
 DAILY_AI_COST_LIMIT=10
 LOG_LEVEL=info
 ```
 
-### Run (paper mode)
+## Run
 
 ```bash
 npm run bot
-# or
 npm run dev
 ```
 
-### CLI commands
+### CLI
 
 ```bash
 kalshi-bot run [--live] [--daily-limit n] [--iterations n]
@@ -101,9 +74,7 @@ kalshi-bot safe-compounder [--live]
 kalshi-bot health
 ```
 
----
-
-## Pipeline Architecture
+## Pipeline
 
 ```mermaid
 flowchart LR
@@ -117,88 +88,67 @@ flowchart LR
     Track --> Eval[Agent Evaluation]
 ```
 
----
+## Risk limits
 
-## Risk Parameters
-
-Configured in `src/config/settings.ts`:
+Defaults in `src/config/settings.ts`:
 
 | Limit | Default |
 |-------|---------|
 | Max per position | ~3% of bankroll |
 | Max daily loss | ~10% |
 | Max open positions | Configurable |
-| Stop-loss | Per-strategy |
-| Max hold time | Per-strategy |
+| Stop-loss / max hold | Per-strategy |
 
----
-
-## Project Structure
-
-```
-src/
-├── cli.ts              # Command-line interface
-├── beastModeBot.ts     # Main orchestrator
-├── agents/             # Ensemble + debate logic
-├── clients/
-│   ├── KalshiClient.ts # REST API
-│   ├── KalshiWS.ts     # WebSocket
-│   └── ModelRouter.ts  # LLM routing + failover
-├── jobs/
-│   ├── ingest.ts
-│   ├── decide.ts
-│   ├── trade.ts
-│   ├── track.ts
-│   └── evaluate.ts
-├── strategies/         # Safe-compounder, MM, quick-flip
-├── paper/              # Paper tracker + dashboard
-└── utils/database.ts   # SQLite layer
-trading.db              # Audit log (created at runtime)
-```
-
----
-
-## Optional Strategies
+## Optional strategies
 
 | Strategy | Description |
 |----------|-------------|
-| **Safe Compounder** | NO-side focused compounding |
-| **Market Making** | Two-sided quoting |
-| **Quick-Flip** | Short-hold directional |
-| **Category Scorer** | Sector-weighted selection |
+| Safe Compounder | NO-side focused compounding |
+| Market Making | Two-sided quoting |
+| Quick-Flip | Short-hold directional |
+| Category Scorer | Sector-weighted selection |
 
-Run with: `kalshi-bot safe-compounder [--live]`
+Run: `kalshi-bot safe-compounder [--live]`
 
----
+## Source layout
+
+```
+src/
+├── cli.ts
+├── beastModeBot.ts     # Orchestrator
+├── agents/
+├── clients/
+│   ├── KalshiClient.ts
+│   ├── KalshiWS.ts
+│   └── ModelRouter.ts
+├── jobs/               # ingest, decide, trade, track, evaluate
+├── strategies/
+├── paper/
+└── utils/database.ts
+trading.db              # Created at runtime
+```
 
 ## Development
 
 ```bash
-npm test          # Vitest: ensemble, Kelly, DB, JSON repair
+npm test
 npm run typecheck
 npm run lint
 npm run build
 ```
 
----
+## Failover
 
-## Failover & Resilience
+- `ModelRouter` demotes unhealthy LLM providers
+- `ensemble.enabled=false` → single primary + fallback
+- Decisions replayable from `trading.db`
 
-- `ModelRouter` demotes unhealthy LLM providers automatically
-- `ensemble.enabled=false` → single primary + fallback model
-- All decisions persisted — replay and debug from `trading.db`
+## Operational notes
 
----
-
-## Safety & Disclaimer
-
-- **Start in paper mode.** LLM outputs are probabilistic, not oracle predictions.
-- Set a **daily AI cost limit** before enabling live trading.
-- Kalshi markets involve real money and regulatory constraints — know your jurisdiction.
+- LLM outputs are probabilistic; paper mode is the default path.
+- Set `DAILY_AI_COST_LIMIT` before enabling live trading.
 - Authors not liable for trading or API costs.
 
----
+## License
 
-## Contributing
-
-Issues and PRs welcome — especially agent prompt improvements, backtesting hooks, and safer default limits.
+See repository license file.
