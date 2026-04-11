@@ -60,3 +60,4 @@
 [feature/copytrade-hooks] Track exposure per outcome key
 [feature/copytrade-hooks] Harden validation on signed payloads
 [feature/copytrade-hooks] Add integration test for order placement
+[develop] Fix edge case when liquidity drops mid-flight
