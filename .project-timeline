@@ -82,3 +82,4 @@
 [feature/risk-and-circuit-breakers] Debounce follower wallet updates
 [feature/risk-and-circuit-breakers] Document deployment variables
 [feature/copytrade-hooks] Slice large order batches for latency
+[feature/copytrade-hooks] Scaffold copy-trade listener module
