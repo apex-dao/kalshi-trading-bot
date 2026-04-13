@@ -62,3 +62,4 @@
 [feature/copytrade-hooks] Add integration test for order placement
 [develop] Fix edge case when liquidity drops mid-flight
 [develop] Track exposure per outcome key
+[develop] Normalize decimal precision on prices
