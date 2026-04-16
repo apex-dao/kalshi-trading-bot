@@ -75,3 +75,4 @@
 [develop] Wire env-based config for API keys
 [develop] Improve logging around quote failures
 [feature/risk-and-circuit-breakers] Document deployment variables
+[feature/risk-and-circuit-breakers] Harden validation on signed payloads
