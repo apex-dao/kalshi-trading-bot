@@ -63,3 +63,4 @@
 [develop] Fix edge case when liquidity drops mid-flight
 [develop] Track exposure per outcome key
 [develop] Normalize decimal precision on prices
+[develop] Reduce noisy reconnect spam
