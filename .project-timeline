@@ -74,3 +74,10 @@
 [develop] Refine spread calculation for crossed books
 [develop] Wire env-based config for API keys
 [develop] Improve logging around quote failures
+[feature/risk-and-circuit-breakers] Document deployment variables
+[feature/risk-and-circuit-breakers] Harden validation on signed payloads
+[feature/risk-and-circuit-breakers] Harden validation on signed payloads
+[feature/risk-and-circuit-breakers] Track exposure per outcome key
+[feature/risk-and-circuit-breakers] Align fee model with exchange tiers
+[feature/risk-and-circuit-breakers] Debounce follower wallet updates
+[feature/risk-and-circuit-breakers] Document deployment variables
