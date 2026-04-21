@@ -84,3 +84,4 @@
 [feature/copytrade-hooks] Slice large order batches for latency
 [feature/copytrade-hooks] Scaffold copy-trade listener module
 [feature/copytrade-hooks] Guard against duplicate order ids
+[feature/copytrade-hooks] Tighten REST client retry policy
