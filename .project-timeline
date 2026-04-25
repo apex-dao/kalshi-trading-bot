@@ -66,3 +66,4 @@
 [develop] Reduce noisy reconnect spam
 [develop] Document deployment variables
 [develop] Track exposure per outcome key
+[develop] Fix edge case when liquidity drops mid-flight
