@@ -62,7 +62,7 @@ If the ensemble is disabled, falls back to `primaryModel` + `fallbackModel` via 
 ### Install
 
 ```bash
-git clone https://github.com/ryan-script/kalshi-trading-bot.git
+git clone https://github.com/gerald0x3/kalshi-trading-bot.git
 cd kalshi-trading-bot
 npm install
 cp env.template .env
