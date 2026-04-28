@@ -87,3 +87,4 @@
 [feature/copytrade-hooks] Tighten REST client retry policy
 [feature/copytrade-hooks] Add circuit-breaker hook for halt signal
 [feature/copytrade-hooks] Tighten REST client retry policy
+[feature/copytrade-hooks] Debounce follower wallet updates
