@@ -90,3 +90,4 @@
 [feature/copytrade-hooks] Debounce follower wallet updates
 [feature/copytrade-hooks] Guard against duplicate order ids
 [feature/copytrade-hooks] Track exposure per outcome key
+[feature/copytrade-hooks] Refine spread calculation for crossed books
