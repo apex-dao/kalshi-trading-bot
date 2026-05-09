@@ -91,3 +91,4 @@
 [feature/copytrade-hooks] Guard against duplicate order ids
 [feature/copytrade-hooks] Track exposure per outcome key
 [feature/copytrade-hooks] Refine spread calculation for crossed books
+[feature/copytrade-hooks] Add integration test for order placement
