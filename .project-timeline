@@ -92,3 +92,4 @@
 [feature/copytrade-hooks] Track exposure per outcome key
 [feature/copytrade-hooks] Refine spread calculation for crossed books
 [feature/copytrade-hooks] Add integration test for order placement
+[feature/copytrade-hooks] Normalize decimal precision on prices
