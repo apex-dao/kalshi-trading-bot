@@ -79,3 +79,4 @@
 [feature/risk-and-circuit-breakers] Harden validation on signed payloads
 [feature/risk-and-circuit-breakers] Track exposure per outcome key
 [feature/risk-and-circuit-breakers] Align fee model with exchange tiers
+[feature/risk-and-circuit-breakers] Debounce follower wallet updates
