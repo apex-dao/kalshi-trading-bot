@@ -69,3 +69,4 @@
 [develop] Fix edge case when liquidity drops mid-flight
 [develop] Minor cleanup on path resolution
 [develop] Add circuit-breaker hook for halt signal
+[develop] Guard against duplicate order ids
