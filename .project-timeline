@@ -81,3 +81,15 @@
 [feature/risk-and-circuit-breakers] Align fee model with exchange tiers
 [feature/risk-and-circuit-breakers] Debounce follower wallet updates
 [feature/risk-and-circuit-breakers] Document deployment variables
+[feature/copytrade-hooks] Slice large order batches for latency
+[feature/copytrade-hooks] Scaffold copy-trade listener module
+[feature/copytrade-hooks] Guard against duplicate order ids
+[feature/copytrade-hooks] Tighten REST client retry policy
+[feature/copytrade-hooks] Add circuit-breaker hook for halt signal
+[feature/copytrade-hooks] Tighten REST client retry policy
+[feature/copytrade-hooks] Debounce follower wallet updates
+[feature/copytrade-hooks] Guard against duplicate order ids
+[feature/copytrade-hooks] Track exposure per outcome key
+[feature/copytrade-hooks] Refine spread calculation for crossed books
+[feature/copytrade-hooks] Add integration test for order placement
+[feature/copytrade-hooks] Normalize decimal precision on prices
