@@ -71,3 +71,4 @@
 [develop] Add circuit-breaker hook for halt signal
 [develop] Guard against duplicate order ids
 [develop] Normalize decimal precision on prices
+[develop] Refine spread calculation for crossed books
