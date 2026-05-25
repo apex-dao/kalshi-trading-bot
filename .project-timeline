@@ -72,3 +72,4 @@
 [develop] Guard against duplicate order ids
 [develop] Normalize decimal precision on prices
 [develop] Refine spread calculation for crossed books
+[develop] Wire env-based config for API keys
